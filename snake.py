@@ -8,7 +8,7 @@ Exercises
 4. Change the snake to respond to mouse clicks.
 """
 
-from random import randrange
+from random import randrange, choice "agregamos choice: eligue un elemento al azar de una lista"
 from turtle import *
 
 from freegames import square, vector
@@ -50,6 +50,16 @@ def move():
         food.y = randrange(-15, 15) * 10
     else:
         snake.pop(0)
+
+    #mover la comida un paso aleatoriamente 
+    food.x += choice([-10, 0, 10])
+    food.y += choice([-10, 0. 10])
+
+    #Que no se salga de los limites
+    if food.x > 190: food.x= 190
+    if food.x < -200: food.x =-200
+    if food.y > 190: food.y = 190
+    if food.y < -200: food.y = -200
 
     clear()
 
